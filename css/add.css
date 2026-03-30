@@ -1,0 +1,218 @@
+:root {
+    --primary: #780040;
+    --secondary: #4a4a4a;
+    --accent: #e67e22;
+    --light: #f4f6f8;
+    --white: #ffffff;
+    --shadow: 0 15px 40px rgba(0,0,0,0.12);
+    --radius: 18px;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* BODY */
+body {
+    background: linear-gradient(135deg, #f5f7fa, #e4e8ec);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background-image: url('/image/caps\ -\ Copy.png');
+}
+
+/* ================= FORM BOX ================= */
+
+.login-box {
+    background: var(--white);
+    padding: 40px;
+    width: 100%;
+    max-width: 500px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    animation: fadeInUp 0.6s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-box:hover {
+    transform: translateY(-5px);
+}
+
+/* HEADER */
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--primary);
+    font-size: 1.7rem;
+}
+
+/* ================= FORM ================= */
+
+.login-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* FLOATING INPUT STYLE */
+.input-group {
+    position: relative;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 2px solid #eee;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+    background: transparent;
+}
+
+.input-group label {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: #888;
+    font-size: 13px;
+    pointer-events: none;
+    transition: 0.3s;
+    background: white;
+    padding: 0 5px;
+}
+
+.input-group input:focus,
+.input-group textarea:focus,
+.input-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(120, 0, 64, 0.08);
+}
+
+/* FLOAT EFFECT */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group textarea:focus + label,
+.input-group textarea:not(:placeholder-shown) + label {
+    top: -8px;
+    font-size: 11px;
+    color: var(--primary);
+}
+
+/* ================= ROW ================= */
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+@media (max-width: 480px) {
+    .row {
+        grid-template-columns: 1fr;
+        gap: 10px;       
+        padding: 10px;   
+    }
+}
+
+/* ================= FILE UPLOAD ================= */
+
+.file-upload {
+    padding: 20px;
+    background: var(--light);
+    border-radius: 14px;
+    border: 2px dashed #ccc;
+    text-align: center;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.file-upload:hover {
+    background: #eef1f4;
+    border-color: var(--primary);
+}
+
+.file-upload input {
+    border: none;
+    background: transparent;
+}
+
+/* ================= BUTTON ================= */
+
+.login-box button {
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #780040, #a0005a);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+/* BUTTON HOVER ANIMATION */
+.login-box button::after {
+    content: "";
+    position: absolute;
+    width: 300%;
+    height: 300%;
+    top: 0;
+    left: -100%;
+    background: rgba(255,255,255,0.2);
+    transform: rotate(25deg);
+    transition: 0.5s;
+}
+
+.login-box button:hover::after {
+    left: 100%;
+}
+
+.login-box button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(120, 0, 64, 0.3);
+}
+
+/* ================= BACK LINK ================= */
+
+.login-box a {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: var(--secondary);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.login-box a:hover {
+    color: var(--primary);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 480px) {
+    .login-box {
+        padding: 25px;
+    }
+}
